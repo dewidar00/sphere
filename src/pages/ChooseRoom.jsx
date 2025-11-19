@@ -5,6 +5,8 @@ import GlassCard from '../componants/GlassCard';
 import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Slider from '@mui/material/Slider';
+import logo from '../assets/logo.png';
+import bedImage from '../assets/bed.jpg';
 
 
 const ChooseRoom = () => {
@@ -43,13 +45,13 @@ const ChooseRoom = () => {
                         <h1>Choose your Room</h1>
                     </div>
                     <div className="logo_icon">
-                        <img src="/src/assets/logo.png" alt="logo" />
+                        <img src={logo} alt="logo" />
                     </div>
 
                 </div>
 
                 {currentStep === 1 && (
-                    <GlassCard orientation="vertical" image="/src/assets/bed.jpg">
+                    <GlassCard orientation="vertical" image={bedImage}>
                         {/* Adults Counter */}
                         <div className="counter-row">
                             <div className="counter-label">
@@ -84,7 +86,7 @@ const ChooseRoom = () => {
                 {currentStep === 2 && (
                     <GlassCard
                         orientation="horizontal"
-                        image="/src/assets/bed.jpg"
+                        image={bedImage}
                         imageButton={
                             <button className="next-button" onClick={() => navigate('/')}>
                                 confirm

@@ -1,13 +1,13 @@
 import React from 'react';
 import '../styles/Home.css';
-
 import { useNavigate } from 'react-router-dom';
+import logoHome from '../assets/Group 1.png';
 const Home = () => {
     const navigate = useNavigate();
     return (
         <div className='Home_container'>
             <div className='logo_Home'>
-                <img src="/src/assets/group 1.png" alt="logo" />
+                <img src={logoHome} alt="logo" />
             </div>
 
             <div className="body_Home">
