@@ -1,0 +1,310 @@
+/* GLASS CARD - Matching your image design */
+
+.glass-card {
+    /* Glassmorphism */
+    background: rgba(14, 23, 32, 0.4);
+    /* Darker blue-tinted glass */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+
+    /* Styling */
+    overflow: hidden;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Vertical Layout */
+.glass-card.vertical {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    width: 100%;
+    height: 100%;
+
+}
+
+/* Horizontal Layout */
+.glass-card.horizontal {
+    display: flex;
+    flex-direction: row-reverse;
+    width: 1100px;
+    height: 600px;
+}
+
+/* Image Section - Large at top */
+.glass-card-image {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    padding-top: 20px;
+    /* Space around the image */
+}
+
+.glass-card-image img {
+    width: 120%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    /* Round the image corners */
+}
+
+.glass-card.horizontal .glass-card-image {
+    width: 450px;
+    height: 450px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.glass-card.horizontal .glass-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Image Wrapper for horizontal layout with button */
+.glass-card-image-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Button container under image */
+.image-button-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.glass-card.vertical .glass-card-image {
+    align-self: center;
+    width: 400px;
+    height: 300px;
+}
+
+
+/* Content Area - Where your controls go */
+.glass-card-content {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Counter Row (Adults, Children, etc.) */
+.counter-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+}
+
+.counter-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: ClashDisplay-Medium, sans-serif;
+    font-size: 1.2rem;
+}
+
+.counter-label svg,
+.counter-label img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Counter Controls */
+.counter-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.counter-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: all 0.2s;
+    outline: none;
+    /* Removes the black ring */
+}
+
+/* STEP TRANSITION CONTAINER */
+.card_container {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    overflow: hidden;
+}
+
+/* STEP CONTENT - Each individual card */
+.step-content {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ACTIVE - Card is visible */
+.step-content.active {
+    position: relative;
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* LEFT - Card slides out to the left */
+.step-content.left {
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+/* RIGHT - Card waits off-screen on the right */
+.step-content.right {
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+.counter-btn:hover {
+    transform: scale(1.2);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.counter-btn:focus {
+    outline: none;
+    /* No outline when focused */
+}
+
+.counter-btn:active {
+    transform: scale(0.9);
+    /* Shrink when clicked */
+}
+
+.counter-value {
+    font-family: ClashDisplay-Medium, sans-serif;
+    font-size: 1.3rem;
+    min-width: 30px;
+    text-align: center;
+}
+
+/* Next Button - Big glossy button */
+.next-button {
+    display: flex;
+    justify-content: center;
+    align-self: center;
+    width: 30%;
+    position: relative;
+    border: none;
+    border-radius: 15px;
+    padding: 18px 45px;
+
+    /* Background - Transparent with glassmorphism */
+    background: transparent;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    /* Text */
+    color: white;
+    font-family: ClashDisplay-Medium, sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    z-index: 1;
+
+    /* Glow Effect */
+    box-shadow:
+        0 0 20px rgba(255, 255, 255, 0),
+        0 0 40px rgba(255, 255, 255, 0),
+        0 0 60px rgba(255, 255, 255, 0);
+
+    /* Other */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.next-button::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 15px;
+    padding: 2px;
+    background: linear-gradient(360deg,
+            transparent 0%,
+            transparent 20%,
+            rgba(255, 255, 255, 0.3) 50%,
+            rgba(255, 255, 255, 0.7) 80%,
+            rgba(255, 255, 255, 0.9) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    filter: blur(2px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.next-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+    box-shadow:
+        0 0 30px rgba(255, 255, 255, 0.5),
+        0 0 60px rgba(255, 255, 255, 0.3),
+        0 0 90px rgba(255, 255, 255, 0.2);
+}
+
+.next-button:hover::before {
+    filter: blur(2px);
+}
+
+.next-button:focus {
+    outline: none;
+    /* Specifically remove it on focus */
+}
+
+.next-button:hover::after {
+    filter: blur(4px);
+    opacity: 0.7;
+}
+
+.next-button:active {
+    transform: scale(0.98);
+}
+
+.brighness_settings {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    gap: 1px;
+}
+
+.temperature_settings {
+    align-self: right;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+
+}

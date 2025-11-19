@@ -1,0 +1,144 @@
+.Home_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.logo_Home {
+    align-self: center;
+    margin-top: 10px;
+    width: 250px;
+    height: 300px;
+    font-family: ClashDisplay-Regular, system-ui, sans-serif;
+}
+
+.logo_Home {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(-100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.body_Home {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.text_Home {
+    margin-left: -130px;
+    text-align: left;
+    margin-top: 80px;
+}
+
+.hero-text {
+    font-family: ClashDisplay-Medium, sans-serif;
+    font-size: 3rem;
+    /* Adjust this for size */
+    font-weight: medium;
+    color: white;
+    line-height: 1.2;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn {
+    margin-right: -130px;
+    margin-top: 250px;
+    margin-left: -130px;
+}
+.room-button:focus {
+    outline: none;  /* Specifically remove it on focus */
+}
+.room-button {
+    /* Shape */
+    position: relative;
+    border: none;
+    border-radius: 15px;
+    padding: 18px 45px;
+
+    /* Background - Transparent with glassmorphism */
+    background: transparent;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    /* Text */
+    color: white;
+    font-family: ClashDisplay-Medium, sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    z-index: 1;
+
+    /* Glow Effect */
+    box-shadow:
+        0 0 20px rgba(255, 255, 255, 0),
+        0 0 40px rgba(255, 255, 255, 0),
+        0 0 60px rgba(255, 255, 255, 0);
+
+    /* Other */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Partial border - fades from bottom to top */
+.room-button::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 15px;
+    padding: 2px;
+    background: linear-gradient(360deg,
+            transparent 0%,
+            transparent 20%,
+            rgba(255, 255, 255, 0.3) 50%,
+            rgba(255, 255, 255, 0.7) 80%,
+            rgba(255, 255, 255, 0.9) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    filter: blur(2px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+
+.room-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+    box-shadow:
+        0 0 30px rgba(255, 255, 255, 0.5),
+        0 0 60px rgba(255, 255, 255, 0.3),
+        0 0 90px rgba(255, 255, 255, 0.2);
+}
+
+.room-button:hover::before {
+    filter: blur(2px);
+}
+
+.room-button:hover::after {
+    filter: blur(4px);
+    opacity: 0.7;
+}
+
+.room-button:active {
+    transform: scale(0.98);
+}
